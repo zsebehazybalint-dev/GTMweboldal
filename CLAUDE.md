@@ -13,6 +13,10 @@ automatikusan átirányítsa a kiterjesztés nélküli és a kiterjesztéses URL
 **Soha ne vegyél fel kiterjesztés nélküli belső linket**, és ne változtass a
 `html_handling` értékén anélkül, hogy az összes linket át ne nézted volna.
 
+A `html_handling = "none"` miatt a gyökér (`/`) magától nem oldódik fel az
+`index.html`-re, ezért a `worker.js` belső átírással (átirányítás nélkül) szolgálja ki.
+Ennek feltétele a `wrangler.toml`-ban a `run_worker_first = ["/"]`.
+
 ## Token-alapú színrendszer
 
 Minden szín a `css/style.css` tetején definiált CSS-változókon (`--bg`, `--surface`,
