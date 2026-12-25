@@ -878,3 +878,6 @@ body.nav-open { overflow: hidden; }
   20%  { opacity: .5; }
   100% { opacity: 0; transform: translate(-6px, -26px) scale(1.5); }
 }
+
+/* horgonyugrásnál a rögzített fejléc ne takarja a szakaszcímet */
+section[id] { scroll-margin-top: 90px; }

@@ -4,7 +4,7 @@ A static marketing website for a car repair shop in Bordány, Hungary, built as 
 
 ## What it does
 
-The site covers a repair shop's core services — engine head repair and replacement (including an agricultural-machinery variant), wheel alignment, and tyre fitting — split across separate pages for mechanics (B2B subcontracting) and car owners (B2C). It includes a contact form, a privacy policy page, and schema.org structured data for local-business search results. All page content is in Hungarian, written for Hungarian customers; this README is written for an international audience, not the site's own visitors.
+The site covers a repair shop's core services — general car and light-van servicing, with engine head refurbishment (including an agricultural-machinery variant), wheel alignment, and tyre fitting — presented on one page for mechanics (B2B) and one for car owners (B2C). It includes a contact form, a privacy policy page, and schema.org structured data for local-business search results. All page content is in Hungarian, written for Hungarian customers; this README is written for an international audience, not the site's own visitors.
 
 ## How it's built
 
