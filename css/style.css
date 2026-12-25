@@ -881,3 +881,22 @@ body.nav-open { overflow: hidden; }
 
 /* horgonyugrásnál a rögzített fejléc ne takarja a szakaszcímet */
 section[id] { scroll-margin-top: 90px; }
+
+/* ---------- Munkadíj-kártyák ---------- */
+.price-cols { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+.price-col { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.price-card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.price-card h3 { margin: 0; padding: 14px 20px; background: var(--accent); color: var(--accent-ink); }
+.price-card ul { list-style: none; margin: 0; padding: 0; }
+.price-card li { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 0; padding: 12px 20px; border-bottom: 1px solid var(--surface-2); }
+.price-card li:last-child { border-bottom: 0; }
+.price-card li > span:first-child { min-width: 0; }
+.price { white-space: nowrap; text-align: right; }
+.price strong { display: block; font-family: var(--font-cond); font-size: 1.6rem; line-height: 1.1; }
+.price small { display: block; font-size: .8rem; color: var(--muted); }
+.price-warning { margin-top: 20px; padding: 14px 20px; background: var(--surface-2); border-radius: 10px; font-weight: 600; }
+.rate-cards { display: flex; flex-wrap: wrap; gap: 20px; }
+.rate-card { flex: 1 1 280px; background: var(--surface); border: 2px solid var(--accent); border-radius: 14px; padding: 24px; }
+.rate-card p { margin: 0; }
+.rate-card .rate-amount { font-family: var(--font-cond); font-weight: 700; font-size: 3.5rem; line-height: 1.1; color: var(--accent); }
+.rate-card .rate-unit { color: var(--muted); }
