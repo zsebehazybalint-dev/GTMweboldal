@@ -30,4 +30,4 @@ Then open the printed local address in a browser.
 
 ## Scope
 
-This is a single-client, content-driven marketing site: no CMS, no database, no user accounts, no analytics wired in yet. Several sections are deliberately marked as placeholders (visible as highlighted boxes in the HTML) pending real data from the client — pricing, warranty wording, company registration details — and the contact form's Formspree endpoint is not yet connected to a live form. It is still in progress, not finished.
+This is a single-client, content-driven marketing site: no CMS, no database, no user accounts, no analytics wired in yet. Several sections are deliberately marked as placeholders (visible as highlighted boxes in the HTML) pending real data from the client, such as the warranty wording. It is still in progress, not finished.

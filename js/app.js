@@ -4,7 +4,7 @@
 
   // ======== ÉLESÍTÉS ELŐTT KITÖLTENDŐ ========
   // Formspree form endpoint. Regisztráció: formspree.io -> új form -> ide az URL.
-  var FORMSPREE_ENDPOINT = "https://formspree.io/f/XXXXXXXX"; // [ÜGYFÉL ADATÁRA VÁR – spec 13.3]
+  var FORMSPREE_ENDPOINT = "https://formspree.io/f/meakvplk";
 
   // A kanonikus domain egyetlen helye: domainváltás esetén csak itt kell cserélni,
   // és a sablonokban (canonical, og:url) ugyanezzel a szöveggel kell keresni-cserélni.
