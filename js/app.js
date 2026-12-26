@@ -107,10 +107,7 @@
       if (hasUtm) {
         var data = {};
         keys.forEach(function (k) { data[k] = params.get(k) || ""; });
-        data.referrer = document.referrer || "";
         sessionStorage.setItem("gtm-utm", JSON.stringify(data));
-      } else if (!sessionStorage.getItem("gtm-utm") && document.referrer) {
-        sessionStorage.setItem("gtm-utm", JSON.stringify({ referrer: document.referrer }));
       }
     } catch (e) {
       /* sessionStorage nem elérhető — az UTM-mezők üresen mennek tovább */
