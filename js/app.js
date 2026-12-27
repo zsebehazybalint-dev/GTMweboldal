@@ -203,7 +203,7 @@
     dlg.addEventListener("click", function (e) {
       var step = e.target.getAttribute("data-step");
       if (step) show(current + Number(step));
-      else if (e.target === dlg || e.target.hasAttribute("data-close")) dlg.close();
+      else if (e.target === dlg || e.target.className === "lightbox-actions" || e.target.hasAttribute("data-close")) dlg.close();
     });
     dlg.addEventListener("keydown", function (e) {
       if (e.key === "ArrowLeft") show(current - 1);
