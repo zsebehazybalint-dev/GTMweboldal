@@ -33,8 +33,9 @@ A kulcsszavak a tényleges szolgáltatásokból indulnak ki, keresési volument 
 
 ## Az oldalon kívüli teendők (a helyi találatokhoz ezek döntők)
 
-1. **Google Cégprofil:** létrehozni vagy átvenni, „Autószerelő műhely" fő kategóriával,
-   szolgáltatásokkal, nyitvatartással, saját fotókkal, a weboldal linkjével.
+1. **Google Cégprofil:** elkészült (https://maps.google.com/maps?cid=1459100956286475840, helyazonosító: `ChIJeVDchDh_Q0cRQF7jzpbEPxQ`).
+   Az útvonal-linkek és a JSON-LD erre mutatnak. Hátravan: a weboldal címe a profilban
+   (élesítéskor), az első vélemények, a térképes jelölő ellenőrzése.
 2. **Vélemények:** minden elégedett ügyféltől kérni, és mindegyikre válaszolni.
    Vásárolt vagy kitalált véleményt soha.
 3. **Egyező adatok mindenhol:** GTM Autószerviz Kft., 6795 Bordány, Űrhajós utca 13.,
