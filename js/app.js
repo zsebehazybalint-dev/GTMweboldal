@@ -199,6 +199,11 @@
         e.preventDefault();
         var group = a.getAttribute("data-group");
         set = links.filter(function (l) { return l.getAttribute("data-group") === group; });
+        // Előző/Következő csak a többképes csoportoknál látszik; egyedi képnél nincs lapozás
+        if (!group) set = [a];
+        Array.prototype.forEach.call(dlg.querySelectorAll("[data-step]"), function (b) {
+          b.hidden = set.length < 2;
+        });
         show(set.indexOf(a));
         dlg.showModal();
       });

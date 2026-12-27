@@ -960,3 +960,4 @@ figure { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .nav-flash { animation: none; } }
 @media (max-width: 520px) { .lightbox-actions { flex-wrap: nowrap; gap: 6px; } .lightbox .btn { padding-left: 12px; padding-right: 12px; white-space: nowrap; } }
+.lightbox .btn[hidden] { display: none; }
