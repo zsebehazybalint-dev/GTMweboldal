@@ -12,9 +12,15 @@
 | `kisteherauto-szerviz.html` | kisteherautó szerviz Szeged, Ducato / Iveco Daily szerviz | helyi |
 | `futomu-beallitas.html` | futómű beállítás Szeged, kerékgeometria | helyi |
 | `gumiszereles.html` | gumiszerelés, gumicsere Szeged / Bordány | helyi |
-| `sebessegvalto-javitas.html` | sebességváltó javítás, automata váltó olajcsere Szeged | helyi |
+| `sebessegvalto-javitas.html` | sebességváltó javítás Szeged | helyi |
 | `klimatoltes.html` | autóklíma töltés Szeged | helyi |
 | `muszaki-vizsga.html` | műszaki vizsga ügyintézés Szeged | helyi |
+| `autojavitas.html` | autójavítás Szeged | helyi |
+| `gyorsszerviz.html` | gyorsszerviz, olajcsere Szeged | helyi |
+| `automata-valto-olajcsere.html` | automata váltó olajcsere, váltó átmosás | helyi |
+| `fekpad-lengescsillapito-meres.html` | fékpadi mérés, lengéscsillapító-mérés | helyi |
+| `rakterhuto-szivargasvizsgalat.html` | raktérhűtő szivárgásvizsgálat | helyi |
+| `lendkerek-kipufogotorok-koszorules.html` | lendkerék köszörülés, kipufogótorok síkolás | helyi |
 | `tachograf-illesztes.html` | tachográf illesztés, tachográf csere Szeged | helyi |
 
 A kulcsszavak a tényleges szolgáltatásokból indulnak ki, keresési volument nem mértünk.

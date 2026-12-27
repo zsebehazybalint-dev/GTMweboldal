@@ -989,9 +989,7 @@ html:has(.lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .lightbox-frame.is-zoomed img { cursor: grab; }
 .lightbox-arrow { z-index: 1; }
 
-/* ---------- Morzsamenü, szolgáltatás-oldalak ---------- */
-.breadcrumb { margin-bottom: 14px; font-size: .92rem; color: var(--muted); }
-.breadcrumb a { color: var(--muted); }
+/* ---------- Szolgáltatás-oldalak ---------- */
 main > section > ul:not([class]) { max-width: 75ch; }
 main > section > ul:not([class]) li { margin-bottom: 6px; }
 main > section > p { max-width: 75ch; }
