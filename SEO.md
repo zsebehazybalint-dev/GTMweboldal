@@ -41,9 +41,3 @@ A kulcsszavak a tényleges szolgáltatásokból indulnak ki, keresési volument 
    +36 70 276 9240. A Q-Service profilban fel kell vetetni a weboldal címét; ott
    jelenleg a régi Gmail-cím áll.
 4. **Helyi linkek:** cégkatalógusok, Bordány település honlapja, partnerek, Facebook.
-
-## Tulajdonosi jóváhagyásra vár
-
-A Q-Service profil olyan szolgáltatásokat is felsorol, amelyek a weboldalon nincsenek:
-vezérléscsere, kuplungcsere, fékjavítás, kipufogójavítás, járműdiagnosztika,
-klímafertőtlenítés. Ha a tulajdonos megerősíti ezeket, saját oldalt érdemelnek.
