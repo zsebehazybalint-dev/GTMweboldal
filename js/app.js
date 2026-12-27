@@ -172,6 +172,54 @@
     });
   }
 
+  /* ---------- Galéria: nagyítás és előtte–utána csúszka ---------- */
+  function initCompare() {
+    Array.prototype.forEach.call(document.querySelectorAll(".compare"), function (box) {
+      var range = box.querySelector(".compare-range");
+      function update() { box.style.setProperty("--pos", range.value + "%"); }
+      range.addEventListener("input", update);
+      update();
+    });
+  }
+
+  function initLightbox() {
+    var links = Array.prototype.slice.call(document.querySelectorAll("a[data-lightbox]"));
+    if (!links.length || !window.HTMLDialogElement) return; // nélküle a link a nagy képet nyitja meg
+    var dlg = document.createElement("dialog");
+    dlg.className = "lightbox";
+    dlg.setAttribute("aria-label", "Nagyított kép");
+    dlg.innerHTML = '<img alt=""><p></p><div class="lightbox-actions">' +
+      '<button type="button" class="btn btn-secondary" data-step="-1">← Előző</button>' +
+      '<button type="button" class="btn btn-primary" data-close>Bezárás</button>' +
+      '<button type="button" class="btn btn-secondary" data-step="1">Következő →</button></div>';
+    document.body.appendChild(dlg);
+    var img = dlg.querySelector("img");
+    var cap = dlg.querySelector("p");
+    var current = 0;
+    function show(i) {
+      current = (i + links.length) % links.length;
+      var a = links[current];
+      img.src = a.getAttribute("href");
+      img.alt = cap.textContent = a.getAttribute("data-caption");
+    }
+    links.forEach(function (a, i) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        show(i);
+        dlg.showModal();
+      });
+    });
+    dlg.addEventListener("click", function (e) {
+      var step = e.target.getAttribute("data-step");
+      if (step) show(current + Number(step));
+      else if (e.target === dlg || e.target.hasAttribute("data-close")) dlg.close();
+    });
+    dlg.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") show(current - 1);
+      if (e.key === "ArrowRight") show(current + 1);
+    });
+  }
+
   /* ---------- Úttest-csík kisautója: a navigációt követi, oldalbetöltéskor beáll ----------
      Csak asztali méretnél fut (a .road-strip mobilon úgyis display:none, lásd CSS) — a
      prefers-reduced-motion globális szabálya a gördülést/kipufogófüstöt .001ms-re rövidíti. */
@@ -260,6 +308,8 @@
     initMobileNav();
     captureUtm();
     initForm();
+    initCompare();
+    initLightbox();
     initRoadCar();
   });
 
