@@ -172,16 +172,7 @@
     });
   }
 
-  /* ---------- Galéria: nagyítás és előtte–utána csúszka ---------- */
-  function initCompare() {
-    Array.prototype.forEach.call(document.querySelectorAll(".compare"), function (box) {
-      var range = box.querySelector(".compare-range");
-      function update() { box.style.setProperty("--pos", range.value + "%"); }
-      range.addEventListener("input", update);
-      update();
-    });
-  }
-
+  /* ---------- Galéria: nagyítás ---------- */
   function initLightbox() {
     var links = Array.prototype.slice.call(document.querySelectorAll("a[data-lightbox]"));
     if (!links.length || !window.HTMLDialogElement) return; // nélküle a link a nagy képet nyitja meg
@@ -308,7 +299,6 @@
     initMobileNav();
     captureUtm();
     initForm();
-    initCompare();
     initLightbox();
     initRoadCar();
   });
