@@ -187,12 +187,26 @@
     var img = dlg.querySelector("img");
     var cap = dlg.querySelector("p");
     var current = 0;
+    var request = 0;
     var set = links; // lapozás: a csoporton belül, különben a többi egyedi kép között
     function show(i) {
       current = (i + set.length) % set.length;
       var a = set[current];
-      img.src = a.getAttribute("href");
-      img.alt = cap.textContent = a.getAttribute("data-caption");
+      // Mindig friss <img>, és csak betöltés után tesszük be (és nyitjuk meg az
+      // ablakot), így az előző kép nem villan fel.
+      var next = new Image();
+      next.alt = a.getAttribute("data-caption");
+      next.src = a.getAttribute("href");
+      var wanted = ++request;
+      function swap() {
+        if (wanted !== request) return; // közben másik képet kértek
+        img.parentNode.replaceChild(next, img);
+        img = next;
+        cap.textContent = next.alt;
+        if (!dlg.open) dlg.showModal();
+      }
+      if (next.decode) next.decode().then(swap, swap);
+      else next.onload = next.onerror = swap;
     }
     function close() {
       if (dlg.classList.contains("is-closing")) return;
@@ -214,7 +228,6 @@
           b.hidden = set.length < 2;
         });
         show(set.indexOf(a));
-        dlg.showModal();
       });
     });
     dlg.addEventListener("click", function (e) {
