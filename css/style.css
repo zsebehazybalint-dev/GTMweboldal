@@ -937,7 +937,15 @@ figure { margin: 0; }
 .lightbox .btn { border-radius: 999px; box-shadow: var(--shadow); }
 .lightbox .btn-secondary { background: var(--surface); }
 @media (prefers-reduced-motion: reduce) { .lightbox[open] { animation: none; } }
-.gallery-group { margin-bottom: 28px; }
+/* Összetartozó képek: egymásra rakott kártyák, jobb felül a darabszám */
+.stack-frame { position: relative; aspect-ratio: 1; isolation: isolate; }
+.gallery .stack-frame a { position: absolute; inset: 7px; background: var(--surface); box-shadow: var(--shadow); transition: transform .2s ease; }
+.stack-frame a:nth-child(1) { z-index: 3; }
+.stack-frame a:nth-child(2) { z-index: 2; transform: rotate(4deg); }
+.stack-frame a:nth-child(3) { z-index: 1; transform: rotate(-5deg); }
+.stack-frame:hover a:nth-child(2) { transform: rotate(7deg); }
+.stack-frame:hover a:nth-child(3) { transform: rotate(-8deg); }
+.stack-count { position: absolute; top: 14px; right: 14px; z-index: 4; padding: 2px 10px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: .85rem; font-weight: 600; pointer-events: none; }
 
 /* Fényképező a Galéria menüpont jobb felső sarkában, időnként felvillan */
 .nav-gallery { position: relative; display: inline-block; padding-right: 8px; }

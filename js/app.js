@@ -187,16 +187,19 @@
     var img = dlg.querySelector("img");
     var cap = dlg.querySelector("p");
     var current = 0;
+    var set = links; // lapozás: a csoporton belül, különben a többi egyedi kép között
     function show(i) {
-      current = (i + links.length) % links.length;
-      var a = links[current];
+      current = (i + set.length) % set.length;
+      var a = set[current];
       img.src = a.getAttribute("href");
       img.alt = cap.textContent = a.getAttribute("data-caption");
     }
-    links.forEach(function (a, i) {
+    links.forEach(function (a) {
       a.addEventListener("click", function (e) {
         e.preventDefault();
-        show(i);
+        var group = a.getAttribute("data-group");
+        set = links.filter(function (l) { return l.getAttribute("data-group") === group; });
+        show(set.indexOf(a));
         dlg.showModal();
       });
     });
