@@ -949,7 +949,7 @@ figure { margin: 0; }
 
 /* Fényképező a Galéria menüpont jobb felső sarkában, időnként felvillan */
 .nav-gallery { position: relative; display: inline-block; padding-right: 8px; }
-.nav-camera { position: absolute; top: -9px; right: -10px; width: 15px; height: 15px; overflow: visible; color: var(--accent); }
+.nav-camera { position: absolute; top: -9px; right: -10px; width: 15px; height: 15px; overflow: visible; color: var(--accent); transform: rotate(30deg); }
 .nav-flash { fill: var(--accent); opacity: 0; transform-origin: 19px 6px; animation: nav-flash 5s ease-out infinite; }
 @keyframes nav-flash {
   0%, 82%, 100% { opacity: 0; transform: scale(.3); }
