@@ -982,4 +982,4 @@ figure { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .montage a { transition: none; } }
 /* Nyitott nagyított kép mellett a háttéroldal nem görgethető */
 html:has(.lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; }
-.lightbox, .lightbox::backdrop { overscroll-behavior: contain; touch-action: none; }
+.lightbox, .lightbox::backdrop { overscroll-behavior: contain; touch-action: pinch-zoom; }

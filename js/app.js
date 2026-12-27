@@ -218,7 +218,21 @@
     }
     // A CSS overflow tiltása mellé: görgő és érintés se mozdítsa a hátteret (iOS Safari)
     ["wheel", "touchmove"].forEach(function (type) {
-      dlg.addEventListener(type, function (e) { e.preventDefault(); }, { passive: false });
+      dlg.addEventListener(type, function (e) {
+        if (!e.touches || e.touches.length === 1) e.preventDefault();
+      }, { passive: false });
+    });
+    // Telefonon: balra húzás = következő, jobbra húzás = előző (csak többképes csoportnál)
+    var start = null;
+    dlg.addEventListener("touchstart", function (e) {
+      start = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+    }, { passive: true });
+    dlg.addEventListener("touchend", function (e) {
+      if (!start || set.length < 2) return;
+      var dx = e.changedTouches[0].clientX - start.x;
+      var dy = e.changedTouches[0].clientY - start.y;
+      start = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
     });
     dlg.addEventListener("cancel", function (e) { e.preventDefault(); close(); }); // Esc
     links.forEach(function (a) {
