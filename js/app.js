@@ -203,6 +203,7 @@
         if (wanted !== request) return; // közben másik képet kértek
         img.parentNode.replaceChild(next, img);
         img = next;
+        resetZoom();
         cap.textContent = next.alt;
         if (!dlg.open) dlg.showModal();
       }
@@ -219,22 +220,80 @@
     }
     // A CSS overflow tiltása mellé: görgő és érintés se mozdítsa a hátteret (iOS Safari)
     ["wheel", "touchmove"].forEach(function (type) {
-      dlg.addEventListener(type, function (e) {
-        if (!e.touches || e.touches.length === 1) e.preventDefault();
-      }, { passive: false });
+      dlg.addEventListener(type, function (e) { e.preventDefault(); }, { passive: false });
     });
-    // Telefonon: balra húzás = következő, jobbra húzás = előző (csak többképes csoportnál)
-    var start = null;
-    dlg.addEventListener("touchstart", function (e) {
-      start = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+    // Nagyítás a képen belül: két ujj, egérgörgő, dupla koppintás/kattintás; nagyítva húzással mozgatható.
+    // Nem nagyított képnél a vízszintes húzás lapoz (csak többképes csoportnál).
+    var frame = dlg.querySelector(".lightbox-frame");
+    var scale = 1, tx = 0, ty = 0;
+    var pointers = {}, start = null, gap = 0, lastTap = 0;
+    function apply() {
+      var mx = img.offsetWidth * (scale - 1) / 2, my = img.offsetHeight * (scale - 1) / 2;
+      tx = Math.max(-mx, Math.min(mx, tx));
+      ty = Math.max(-my, Math.min(my, ty));
+      img.style.transform = scale > 1 ? "translate(" + tx + "px," + ty + "px) scale(" + scale + ")" : "";
+      frame.classList.toggle("is-zoomed", scale > 1);
+    }
+    function resetZoom() { scale = 1; tx = ty = 0; pointers = {}; start = null; apply(); }
+    function zoomAt(x, y, next) { // az (x, y) képernyőpont alatti részlet a helyén marad
+      var r = frame.getBoundingClientRect();
+      var px = x - (r.left + r.width / 2), py = y - (r.top + r.height / 2);
+      next = Math.max(1, Math.min(4, next));
+      tx = px - (px - tx) * next / scale;
+      ty = py - (py - ty) * next / scale;
+      scale = next;
+      apply();
+    }
+    function two() {
+      var k = Object.keys(pointers), a = pointers[k[0]], b = pointers[k[1]];
+      return { d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    }
+    frame.addEventListener("wheel", function (e) {
+      zoomAt(e.clientX, e.clientY, scale * (e.deltaY < 0 ? 1.2 : 1 / 1.2));
     }, { passive: true });
-    dlg.addEventListener("touchend", function (e) {
-      if (!start || set.length < 2) return;
-      var dx = e.changedTouches[0].clientX - start.x;
-      var dy = e.changedTouches[0].clientY - start.y;
-      start = null;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
+    frame.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    frame.addEventListener("pointerdown", function (e) {
+      if (e.target !== img || e.button > 0) return;
+      img.setPointerCapture(e.pointerId);
+      pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var n = Object.keys(pointers).length;
+      start = n === 1 ? { x: e.clientX, y: e.clientY } : null;
+      if (n === 2) gap = two().d;
     });
+    frame.addEventListener("pointermove", function (e) {
+      var p = pointers[e.pointerId];
+      if (!p) return;
+      var dx = e.clientX - p.x, dy = e.clientY - p.y;
+      p.x = e.clientX;
+      p.y = e.clientY;
+      if (Object.keys(pointers).length === 2) {
+        var t = two();
+        if (gap) zoomAt(t.x, t.y, scale * t.d / gap);
+        gap = t.d;
+      } else if (scale > 1) {
+        tx += dx;
+        ty += dy;
+        apply();
+      }
+    });
+    function release(e) {
+      if (!pointers[e.pointerId]) return;
+      delete pointers[e.pointerId];
+      if (!start || e.type === "pointercancel") { start = null; return; }
+      var dx = e.clientX - start.x, dy = e.clientY - start.y;
+      start = null;
+      if (Math.hypot(dx, dy) < 10) { // koppintás vagy kattintás
+        if (e.timeStamp - lastTap < 320) {
+          lastTap = 0;
+          zoomAt(e.clientX, e.clientY, scale > 1 ? 1 : 2.5);
+        } else lastTap = e.timeStamp;
+      } else if (e.pointerType !== "mouse" && scale === 1 && set.length > 1 &&
+                 Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        show(current + (dx < 0 ? 1 : -1));
+      }
+    }
+    frame.addEventListener("pointerup", release);
+    frame.addEventListener("pointercancel", release);
     dlg.addEventListener("cancel", function (e) { e.preventDefault(); close(); }); // Esc
     links.forEach(function (a) {
       a.addEventListener("click", function (e) {
