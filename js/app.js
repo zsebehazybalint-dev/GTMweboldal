@@ -327,7 +327,7 @@
     var car = document.getElementById("roadCar");
     var nav = document.getElementById("mainNav");
     if (!strip || !car || !nav) return;
-    if (!window.matchMedia || !window.matchMedia("(min-width: 881px)").matches) return;
+    if (!window.matchMedia || !window.matchMedia("(min-width: 1101px)").matches) return;
 
     var targets = Array.prototype.slice.call(
       nav.querySelectorAll(":scope > ul > li > a")

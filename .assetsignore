@@ -7,3 +7,5 @@ CLAUDE.md
 .wrangler
 worker.js
 SEO.md
+booking.js
+.dev.vars

@@ -7,4 +7,13 @@ directory = "."
 binding = "ASSETS"
 html_handling = "none"          # a .html végű kanonikus URL-ek ne irányítódjanak át
 not_found_handling = "404-page"
-run_worker_first = ["/"]
+run_worker_first = ["/", "/api/*"]
+
+# Online időpontfoglalás tárolója (SQLite Durable Object, a deploy hozza létre).
+[[durable_objects.bindings]]
+name = "BOOKINGS"
+class_name = "BookingStore"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["BookingStore"]

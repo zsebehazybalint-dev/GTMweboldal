@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<script>(function(){try{var t=localStorage.getItem('gtm-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online időpontfoglalás – GTM Autószerviz, Bordány</title>
+<meta name="description" content="Díjmentes online időpontfoglalás Bordányban: olajcsere, futómű állítás, automata váltó olajcsere, gumiszerelés, fékjavítás.">
+<link rel="canonical" href="https://gtmautoszerviz.hu/idopontfoglalas.html">
+<!-- ÉLESÍTÉSKOR TÖRLENDŐ (lásd README „Élesítés") -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1F6B45">
+<meta name="referrer" content="same-origin">
+<link rel="icon" type="image/svg+xml" href="kepek/favicon.svg">
+<link rel="icon" type="image/png" sizes="96x96" href="kepek/favicon-96x96.png">
+<link rel="icon" href="kepek/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="kepek/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/barlow-400-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-condensed-600-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Ugrás a tartalomra</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html">
+      <span class="logo-mark">
+        <img class="logo-light" src="kepek/gtm_logo_zold_teljes.png" alt="GTM Autószerviz" width="40" height="40">
+        <img class="logo-dark" src="kepek/gtm_logo_vilagos.png" alt="GTM Autószerviz" width="40" height="40">
+      </span>
+      GTM Autószerviz
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Menü megnyitása">
+      <span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="Fő navigáció">
+      <ul>
+        <li><a href="index.html">Főoldal</a></li>
+        <li><a href="szerelo-partner.html">Szerelőknek</a></li>
+        <li><a href="szolgaltatasok.html">Autósoknak</a></li>
+        <li><a href="idopontfoglalas.html" aria-current="page">Időpontfoglalás</a></li>
+        <li><a href="rolunk.html">Rólunk</a></li>
+        <li><a href="kapcsolat.html">Kapcsolat</a></li>
+        <li><a href="galeria.html"><span class="nav-gallery">Galéria<svg class="nav-camera" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8h4l2-3h6l2 3h4v12H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13.5" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path class="nav-flash" d="M19 1l1.2 3.8L24 6l-3.8 1.2L19 11l-1.2-3.8L14 6l3.8-1.2z"/></svg></span></a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Téma váltása" aria-pressed="false">
+        <span class="theme-icon" aria-hidden="true">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </span>
+        <span class="label">Világos</span>
+      </button>
+    </div>
+  </div>
+  <div class="road-strip" aria-hidden="true">
+    <div class="road-lane"></div>
+    <div class="road-car" id="roadCar">
+      <div class="car-flip">
+        <svg class="car-svg" viewBox="0 0 64 28" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <path class="car-body" d="M4 20 L8 11 Q10 5 14 5 L40 5 Q44 5 46 11 L58 11 Q61 11 62 14 L62 20 Z"/>
+          <rect class="car-window" x="16" y="6" width="10" height="7" rx="1"/>
+          <rect class="car-window" x="28" y="6" width="10" height="7" rx="1"/>
+          <circle class="wheel" cx="16" cy="21" r="5"/>
+          <circle class="wheel" cx="48" cy="21" r="5"/>
+          <circle class="hub" cx="16" cy="21" r="2"/>
+          <circle class="hub" cx="48" cy="21" r="2"/>
+        </svg>
+        <span class="exhaust"><span></span><span></span><span></span></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero container">
+    <h1>Időpontfoglalás</h1>
+    <p class="lead-sentence">Díjmentes online foglalás személyautóra és 3,5 tonnáig kisteherautóra.</p>
+  </section>
+
+  <section class="container" id="cancelBox" hidden>
+    <h2>Időpont lemondása</h2>
+    <p id="cancelText">Betöltés…</p>
+    <button class="btn btn-primary" type="button" id="cancelButton" hidden>Lemondom az időpontot</button>
+    <p class="form-status" id="cancelStatus" aria-live="polite"></p>
+    <p><a href="idopontfoglalas.html">Új időpont foglalása</a></p>
+  </section>
+
+  <section class="container">
+    <noscript><p>Az online foglaláshoz JavaScript szükséges. Hívjon minket: <a href="tel:+36702769240">+36 70 276 9240</a></p></noscript>
+    <div id="bookingClosed" hidden>
+      <p>Az online időpontfoglalás hamarosan elérhető. Addig hívjon minket: <a href="tel:+36702769240">+36 70 276 9240</a></p>
+    </div>
+
+    <form class="booking" id="bookingForm" hidden novalidate>
+      <fieldset>
+        <legend>1. Szolgáltatás</legend>
+        <div class="service-list">
+          <label><input type="radio" name="szolgaltatas" value="olajcsere"> Olajcsere</label>
+          <label><input type="radio" name="szolgaltatas" value="futomu"> Futómű állítás</label>
+          <label><input type="radio" name="szolgaltatas" value="automatavalto"> Automata váltó olajcsere</label>
+          <label><input type="radio" name="szolgaltatas" value="gumi"> Gumiszerelés</label>
+          <label><input type="radio" name="szolgaltatas" value="fek"> Fékjavítás</label>
+        </div>
+      </fieldset>
+
+      <fieldset id="slotStep">
+        <legend>2. Időpont</legend>
+        <div class="week-nav">
+          <button class="btn btn-secondary" type="button" id="weekPrev" aria-label="Előző hét">‹</button>
+          <strong id="weekLabel" aria-live="polite"></strong>
+          <button class="btn btn-secondary" type="button" id="weekNext" aria-label="Következő hét">›</button>
+        </div>
+        <table class="slot-table" id="slotTable"></table>
+        <p class="text-muted">A szürke időpontok nem foglalhatók.</p>
+      </fieldset>
+
+      <fieldset class="form-grid">
+        <legend>3. Adatai</legend>
+        <div class="field">
+          <label for="f-nev">Név</label>
+          <input id="f-nev" name="nev" required type="text" autocomplete="name" maxlength="100">
+        </div>
+        <div class="field">
+          <label for="f-telefon">Telefon</label>
+          <input id="f-telefon" name="telefon" required type="tel" autocomplete="tel" maxlength="30">
+        </div>
+        <div class="field">
+          <label for="f-email">E-mail</label>
+          <input id="f-email" name="email" required type="email" autocomplete="email" maxlength="120">
+        </div>
+        <div class="field">
+          <label for="f-rendszam">Rendszám</label>
+          <input id="f-rendszam" name="rendszam" required type="text" maxlength="15">
+        </div>
+        <div class="field">
+          <label for="f-auto">Autó típusa</label>
+          <input id="f-auto" name="auto" required type="text" maxlength="80">
+        </div>
+        <input class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" name="weboldal" type="text">
+      </fieldset>
+
+      <div class="form-grid">
+        <p class="booking-summary" id="bookingSummary" aria-live="polite"></p>
+        <div class="checkbox-field">
+          <input id="f-elfogadom" name="elfogadom" type="checkbox">
+          <label for="f-elfogadom">Elolvastam a <a href="#feltetelek">foglalási feltételeket</a> és az <a href="adatvedelem.html">adatkezelési tájékoztatót</a>.</label>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit" id="bookingSubmit">Időpont lefoglalása</button>
+        <p class="form-status" id="bookingStatus" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <div id="bookingDone" tabindex="-1" hidden>
+      <h2 id="doneTitle"></h2>
+      <p id="doneText"></p>
+      <p id="doneCancel">Ha nem tud eljönni, az időpont kezdetéig <a href="idopontfoglalas.html">itt mondhatja le</a>.</p>
+      <p><a class="btn btn-secondary" href="index.html">Vissza a főoldalra</a></p>
+    </div>
+  </section>
+
+  <section class="section-alt legal-section" id="feltetelek">
+    <div class="container">
+      <h2>Foglalási feltételek</h2>
+      <h3>A foglalás</h3>
+      <ul>
+        <li>A foglalás díjmentes, előleget és lemondási díjat nem kérünk. A javításra vonatkozó megállapodás a műhelyben jön létre.</li>
+        <li>Lépések: szolgáltatás és időpont kiválasztása, adatok megadása, az összesítő ellenőrzése, majd a foglalás gomb. Elküldés előtt minden adat javítható.</li>
+        <li>A foglalásról e-mailben visszaigazolást küldünk. A foglalást elektronikusan rögzítjük, az nem minősül írásba foglalt szerződésnek. A foglalás nyelve magyar.</li>
+        <li>Online legkorábban a következő munkanapra, legfeljebb 30 nappal előre lehet foglalni.</li>
+        <li>Lemondani a visszaigazolásban lévő linkkel az időpont kezdetéig lehet, vagy telefonon.</li>
+        <li>Fékjavításnál visszahívjuk, és telefonon egyeztetjük az időpontot.</li>
+      </ul>
+      <h3>Szolgáltató</h3>
+      <p>GTM Autószerviz Kft. · Székhely: 6795 Bordány, Toldy utca 15. · Műhely: 6795 Bordány, Űrhajós utca 13. · Cégjegyzékszám: 06-09-023987 · Adószám: 26198422-2-06 · Képviselő: Gallai Gyula ügyvezető · Telefon: +36 70 276 9240 · E-mail: info@gtmautoszerviz.hu</p>
+      <p>Tárhelyszolgáltató: Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA, <a href="https://www.cloudflare.com" target="_blank" rel="noopener">cloudflare.com</a></p>
+      <h3>Panaszkezelés</h3>
+      <p>Panaszát jelezheti a műhelyben, telefonon vagy e-mailben. Az írásbeli panaszra 30 napon belül írásban válaszolunk. Ha a vitát nem sikerül rendezni, fogyasztóként a lakóhelye vagy tartózkodási helye szerinti békéltető testülethez fordulhat. Csongrád-Csanád vármegyében: Csongrád-Csanád Vármegyei Békéltető Testület, 6721 Szeged, Párizsi krt. 8–12., telefon: (62) 549-392, e-mail: bekelteto.testulet@cskik.hu. Fogyasztóvédelmi hatóság: Csongrád-Csanád Vármegyei Kormányhivatal, Fogyasztóvédelmi Osztály, 6722 Szeged, Rákóczi tér 1.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>GTM Autószerviz Kft.</h3>
+        <p class="text-muted">Űrhajós utca 13.<br>6795 Bordány</p>
+        <p class="text-muted">Hétfő–péntek: 08:00–17:00<br>Szombat, vasárnap: zárva</p>
+      </div>
+      <div>
+        <h3>Elérhetőség</h3>
+        <ul>
+          <li><a href="tel:+36702769240">+36 70 276 9240</a></li>
+          <li><a href="mailto:info@gtmautoszerviz.hu">info@gtmautoszerviz.hu</a></li>
+          <li><a href="https://www.google.com/maps/dir/?api=1&amp;destination=GTM%20Aut%C3%B3szerviz%20Kft.%2C%20Bord%C3%A1ny&amp;destination_place_id=ChIJeVDchDh_Q0cRQF7jzpbEPxQ" target="_blank" rel="noopener">Útvonaltervezés</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Szolgáltatások</h3>
+        <ul>
+          <li><a href="hengerfej-felujitas.html">Hengerfej felújítás</a></li>
+          <li><a href="mtz-traktor-hengerfej.html">MTZ és traktor hengerfej</a></li>
+          <li><a href="kisteherauto-szerviz.html">Kisteherautó szerviz</a></li>
+          <li><a href="futomu-beallitas.html">Futómű beállítás</a></li>
+          <li><a href="gumiszereles.html">Gumiszerelés</a></li>
+          <li><a href="sebessegvalto-javitas.html">Sebességváltó javítás</a></li>
+          <li><a href="klimatoltes.html">Klímatöltés</a></li>
+          <li><a href="muszaki-vizsga.html">Műszaki vizsga</a></li>
+          <li><a href="tachograf-illesztes.html">Tachográf illesztés</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>A GTM</h3>
+        <ul>
+          <li><a href="szerelo-partner.html">Szerelőknek</a></li>
+          <li><a href="szolgaltatasok.html">Autósoknak</a></li>
+          <li><a href="idopontfoglalas.html">Időpontfoglalás</a></li>
+          <li><a href="rolunk.html">Rólunk</a></li>
+          <li><a href="kapcsolat.html">Kapcsolat</a></li>
+          <li><a href="galeria.html">Galéria</a></li>
+          <li><a href="adatvedelem.html">Adatkezelési tájékoztató</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 GTM Autószerviz Kft. · Q-Service szerviz hálózat tagja (<a href="https://www.q-service.hu/q-service-szerviz-halozat/autoservis/254/gtm-autoszerviz-kft/" target="_blank" rel="noopener">hálózati profil</a>)</p>
+      <p><a href="adatvedelem.html">Adatkezelési tájékoztató</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-call-bar">
+  <a href="tel:+36702769240">📞 Hívás most</a>
+</div>
+
+<script src="js/app.js" defer></script>
+<script src="js/foglalas.js" defer></script>
+</body>
+</html>

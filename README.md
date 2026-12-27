@@ -28,6 +28,16 @@ python -m http.server 8000
 
 Then open the printed local address in a browser.
 
+## Online booking
+
+`idopontfoglalas.html` (customers) and `admin.html` (workshop) talk to `booking.js`, which keeps bookings in a SQLite-backed Durable Object created by the deploy. Variables (Cloudflare dashboard → Worker → Settings → Variables and Secrets, type Secret):
+
+- `ADMIN_PASSWORD` – required; booking stays closed until it is set.
+- `RESEND_API_KEY` – optional; without it no e-mail is sent. The sending domain must be verified in Resend.
+- `MAIL_FROM`, `MAIL_TO` – optional overrides (defaults: `idopont@gtmautoszerviz.hu`, `info@gtmautoszerviz.hu`).
+
+For local testing put them in `.dev.vars` and run `npx wrangler dev`. While the site is behind Cloudflare Access, the cancellation links only open for allowed users.
+
 ## Scope
 
-This is a single-client, content-driven marketing site: no CMS, no database, no user accounts, no analytics wired in yet. Several sections are deliberately marked as placeholders (visible as highlighted boxes in the HTML) pending real data from the client, such as the warranty wording. It is still in progress, not finished.
+This is a single-client, content-driven marketing site: no CMS, no user accounts, no analytics wired in yet. Several sections are deliberately marked as placeholders (visible as highlighted boxes in the HTML) pending real data from the client, such as the warranty wording. It is still in progress, not finished.

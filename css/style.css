@@ -416,7 +416,7 @@ section { padding: 28px 0; }
 .nav-toggle[aria-expanded="true"] span::before { transform: rotate(45deg) translate(4px, 5px); }
 .nav-toggle[aria-expanded="true"] span::after { transform: rotate(-45deg) translate(4px, -5px); }
 
-@media (max-width: 880px) {
+@media (max-width: 1100px) {
   .nav-toggle { display: inline-flex; }
   .main-nav {
     position: fixed;
@@ -800,7 +800,7 @@ body.nav-open { overflow: hidden; }
   100% { opacity: 0; transform: translate(-16px, -10px) scale(1.4); }
 }
 
-@media (max-width: 880px) {
+@media (max-width: 1100px) {
   /* Érintőképernyőn nincs hover, és a hamburgermenüben nincs mihez igazítani a kocsit */
   .road-strip { display: none; }
 }
@@ -1000,3 +1000,32 @@ main > section > ul:not([class]) { max-width: 75ch; }
 main > section > ul:not([class]) li { margin-bottom: 6px; }
 main > section > p { max-width: 75ch; }
 .faq-item p a { color: var(--accent); }
+
+/* ---------- Időpontfoglalás ---------- */
+[hidden] { display: none !important; }
+.booking { max-width: 640px; display: grid; gap: 28px; }
+.booking fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.booking legend { font-family: var(--font-cond); font-size: 1.3rem; font-weight: 600; padding: 0; margin-bottom: 10px; }
+.service-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
+.service-list label {
+  display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 14px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface); cursor: pointer; font-weight: 600;
+}
+.service-list label:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.service-list input { accent-color: var(--accent); width: 18px; height: 18px; flex-shrink: 0; }
+.week-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.week-nav .btn:disabled { opacity: .4; cursor: default; }
+.slot-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 3px; }
+.slot-table th { font-size: .9rem; padding-bottom: 4px; text-transform: capitalize; }
+.slot-table th small { display: block; font-weight: 400; color: var(--muted); }
+.slot-table td { padding: 0; }
+.slot {
+  width: 100%; min-height: 40px; border: 1px solid var(--accent); border-radius: 8px;
+  background: var(--surface); color: var(--text); font: inherit; font-size: .92rem; cursor: pointer;
+}
+.slot:hover:not(:disabled) { background: var(--surface-2); }
+.slot[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.slot:disabled { border-color: var(--line); background: var(--surface-2); color: var(--muted); opacity: .55; cursor: not-allowed; }
+.booking-summary { font-weight: 600; }
+.admin-day { grid-column: 1 / -1; margin: 12px 0 0; }
+.admin-day::first-letter { text-transform: uppercase; }
