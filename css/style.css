@@ -961,3 +961,16 @@ figure { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .nav-flash { animation: none; } }
 @media (max-width: 520px) { .lightbox-actions { flex-wrap: nowrap; gap: 6px; } .lightbox .btn { padding-left: 12px; padding-right: 12px; white-space: nowrap; } }
 .lightbox .btn[hidden] { display: none; }
+
+/* Kezdőlap: asztalra szórt fotók a szöveg mellett, egér alatt kiemelkednek */
+.montage { position: relative; width: 100%; max-width: 560px; margin: 0 auto; aspect-ratio: 1 / .86; }
+.montage a { position: absolute; width: 42%; padding: 6px 6px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; box-shadow: var(--shadow); transform: rotate(var(--r)); transition: transform .2s ease, box-shadow .2s ease; }
+.montage img { display: block; width: 100%; height: auto; }
+.montage a:nth-child(1) { left: 1%; top: 4%; --r: -9deg; }
+.montage a:nth-child(2) { left: 30%; top: 0; --r: 4deg; }
+.montage a:nth-child(3) { left: 57%; top: 8%; --r: 11deg; }
+.montage a:nth-child(4) { left: 4%; top: 46%; --r: 7deg; }
+.montage a:nth-child(5) { left: 55%; top: 47%; --r: -6deg; }
+.montage a:nth-child(6) { left: 29%; top: 36%; --r: -2deg; }
+.montage a:hover, .montage a:focus-visible { z-index: 2; transform: rotate(0deg) scale(1.14); box-shadow: 0 18px 36px rgba(0, 0, 0, .35); }
+@media (prefers-reduced-motion: reduce) { .montage a { transition: none; } }
