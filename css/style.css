@@ -939,7 +939,6 @@ figure { margin: 0; }
 .lightbox p { width: fit-content; margin: 12px auto; padding: 6px 16px; border-radius: 999px; background: var(--surface); text-align: center; }
 .lightbox-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .lightbox .btn { border-radius: 999px; box-shadow: var(--shadow); }
-.lightbox .btn-secondary { background: var(--surface); }
 @media (prefers-reduced-motion: reduce) { .lightbox[open], .lightbox[open]::backdrop { animation: none; } }
 /* Összetartozó képek: egymásra rakott kártyák, jobb felül a darabszám */
 .stack-frame { position: relative; aspect-ratio: 1; isolation: isolate; }
@@ -963,8 +962,6 @@ figure { margin: 0; }
   96% { opacity: 0; transform: scale(.5); }
 }
 @media (prefers-reduced-motion: reduce) { .nav-flash { animation: none; } }
-@media (max-width: 520px) { .lightbox-actions { flex-wrap: nowrap; gap: 6px; } .lightbox .btn { padding-left: 12px; padding-right: 12px; white-space: nowrap; } }
-.lightbox .btn[hidden] { display: none; }
 
 /* Kezdőlap: asztalra szórt fotók a szöveg mellett, egér alatt kiemelkednek */
 .montage { position: relative; width: 100%; max-width: 600px; margin: 0 auto; aspect-ratio: 1 / .74; }
@@ -983,3 +980,10 @@ figure { margin: 0; }
 /* Nyitott nagyított kép mellett a háttéroldal nem görgethető */
 html:has(.lightbox[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .lightbox, .lightbox::backdrop { overscroll-behavior: contain; touch-action: pinch-zoom; }
+/* Lapozó nyilak a nagyított kép két szélén */
+.lightbox-frame { position: relative; width: fit-content; max-width: 100%; margin: 0 auto; }
+.lightbox-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; display: grid; place-items: center; padding: 0 0 4px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--text); font-size: 26px; line-height: 1; opacity: .85; cursor: pointer; box-shadow: var(--shadow); }
+.lightbox-arrow:hover, .lightbox-arrow:focus-visible { opacity: 1; }
+.lightbox-arrow.prev { left: 8px; }
+.lightbox-arrow.next { right: 8px; }
+.lightbox-arrow[hidden] { display: none; }

@@ -179,10 +179,11 @@
     var dlg = document.createElement("dialog");
     dlg.className = "lightbox";
     dlg.setAttribute("aria-label", "Nagyított kép");
-    dlg.innerHTML = '<img alt=""><p></p><div class="lightbox-actions">' +
-      '<button type="button" class="btn btn-secondary" data-step="-1">← Előző</button>' +
-      '<button type="button" class="btn btn-primary" data-close>Bezárás</button>' +
-      '<button type="button" class="btn btn-secondary" data-step="1">Következő →</button></div>';
+    dlg.innerHTML = '<div class="lightbox-frame"><img alt="">' +
+      '<button type="button" class="lightbox-arrow prev" data-step="-1" aria-label="Előző kép">‹</button>' +
+      '<button type="button" class="lightbox-arrow next" data-step="1" aria-label="Következő kép">›</button></div>' +
+      '<p></p><div class="lightbox-actions">' +
+      '<button type="button" class="btn btn-primary" data-close autofocus>Bezárás</button></div>';
     document.body.appendChild(dlg);
     var img = dlg.querySelector("img");
     var cap = dlg.querySelector("p");
