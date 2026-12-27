@@ -809,10 +809,8 @@ body.nav-open { overflow: hidden; }
 .card { transition: transform .15s ease, box-shadow .15s ease; }
 .card:hover { transform: translateY(-3px); }
 .card:hover .card-icon svg { animation: icon-spin .7s ease; }
-.card:hover .card-icon.card-icon--wheel svg { animation: icon-spin-fast .5s linear; }
 .card:hover .card-icon.card-icon--wrench svg { animation: icon-wiggle .5s ease; }
 @keyframes icon-spin { to { transform: rotate(360deg); } }
-@keyframes icon-spin-fast { to { transform: rotate(360deg); } }
 @keyframes icon-wiggle {
   0%, 100% { transform: rotate(0deg); }
   25% { transform: rotate(-18deg); }
