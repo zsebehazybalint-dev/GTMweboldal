@@ -216,6 +216,10 @@
         dlg.classList.remove("is-closing");
       }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 300);
     }
+    // A CSS overflow tiltása mellé: görgő és érintés se mozdítsa a hátteret (iOS Safari)
+    ["wheel", "touchmove"].forEach(function (type) {
+      dlg.addEventListener(type, function (e) { e.preventDefault(); }, { passive: false });
+    });
     dlg.addEventListener("cancel", function (e) { e.preventDefault(); close(); }); // Esc
     links.forEach(function (a) {
       a.addEventListener("click", function (e) {
