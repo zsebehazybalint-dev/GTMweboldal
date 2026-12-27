@@ -901,7 +901,7 @@ section[id] { scroll-margin-top: 90px; }
 .rate-card .rate-amount { font-family: var(--font-cond); font-weight: 700; font-size: 3.5rem; line-height: 1.1; color: var(--accent); }
 .rate-card .rate-unit { color: var(--muted); }
 
-/* Váltó és tahográf ikon: az egész ikon helyett csak a gomb, illetve a mutató mozog */
+/* Váltó és tachográf ikon: az egész ikon helyett csak a gomb, illetve a mutató mozog */
 .card:hover .card-icon.card-icon--shift svg,
 .card:hover .card-icon.card-icon--tacho svg { animation: none; }
 .tacho-needle { transform-origin: 12px 13px; transition: transform .5s ease; }
