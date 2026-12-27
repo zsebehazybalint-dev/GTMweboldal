@@ -74,3 +74,10 @@ törlik a szekciót.
 - Nincs külső hálózati kérés (nincs CDN-font, nincs beágyazott térkép, nincs
   analitika-szkript) – ez szándékos, a cookie-mentes státusz és a gyors betöltés
   miatt. Ne adj hozzá új külső erőforrást anélkül, hogy ezt a döntést felülvizsgálnád.
+- **SEO:** egy keresési téma = egy oldal; a kulcsszó–oldal megfeleltetés, az élesítési
+  lista és a külső teendők a `SEO.md`-ben vannak. Új oldalnál: egyedi `title`,
+  `description`, canonical, `Service` + `BreadcrumbList` JSON-LD, `sitemap.xml`-sor,
+  és link a láblécből (minden oldalon azonosan) meg a `szolgaltatasok.html`-ről.
+- **Árváltozáskor** több fájlt kell javítani: a látható árak mellett a JSON-LD-ben és
+  a `description`-ökben is szerepelnek. Keress rá az összegre szóközzel és anélkül is
+  (`15 000`, `15000`).
