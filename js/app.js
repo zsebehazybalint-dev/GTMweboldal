@@ -194,6 +194,15 @@
       img.src = a.getAttribute("href");
       img.alt = cap.textContent = a.getAttribute("data-caption");
     }
+    function close() {
+      if (dlg.classList.contains("is-closing")) return;
+      dlg.classList.add("is-closing");
+      window.setTimeout(function () {
+        dlg.close();
+        dlg.classList.remove("is-closing");
+      }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 300);
+    }
+    dlg.addEventListener("cancel", function (e) { e.preventDefault(); close(); }); // Esc
     links.forEach(function (a) {
       a.addEventListener("click", function (e) {
         e.preventDefault();
@@ -211,7 +220,7 @@
     dlg.addEventListener("click", function (e) {
       var step = e.target.getAttribute("data-step");
       if (step) show(current + Number(step));
-      else if (e.target === dlg || e.target.className === "lightbox-actions" || e.target.hasAttribute("data-close")) dlg.close();
+      else if (e.target === dlg || e.target.className === "lightbox-actions" || e.target.hasAttribute("data-close")) close();
     });
     dlg.addEventListener("keydown", function (e) {
       if (e.key === "ArrowLeft") show(current - 1);

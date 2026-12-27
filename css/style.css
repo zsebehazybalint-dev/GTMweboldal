@@ -929,14 +929,18 @@ figure { margin: 0; }
 /* Nagyított kép: keret nélkül, elhomályosított, sötétített háttér (mint a mobilmenünél) */
 .lightbox { max-width: min(96vw, 1100px); padding: 8px; border: 0; background: transparent; color: var(--text); overflow: visible; }
 .lightbox::backdrop { background: rgba(0, 0, 0, .45); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-.lightbox[open] { animation: lightbox-in .22s ease; }
+.lightbox[open] { animation: lightbox-in .45s ease; }
+.lightbox[open]::backdrop { animation: backdrop-in .45s ease; }
+@keyframes backdrop-in { from { opacity: 0; } }
+/* Bezáráskor ugyanilyen lágyan tűnik el (a .is-closing osztályt az app.js teszi fel) */
+.lightbox.is-closing, .lightbox.is-closing::backdrop { opacity: 0; transition: opacity .3s ease; animation: none; }
 @keyframes lightbox-in { from { opacity: 0; transform: scale(.9) translateY(10px); } }
 .lightbox img { display: block; max-width: 100%; max-height: 74vh; margin: 0 auto; border-radius: 12px; box-shadow: var(--shadow); }
 .lightbox p { width: fit-content; margin: 12px auto; padding: 6px 16px; border-radius: 999px; background: var(--surface); text-align: center; }
 .lightbox-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .lightbox .btn { border-radius: 999px; box-shadow: var(--shadow); }
 .lightbox .btn-secondary { background: var(--surface); }
-@media (prefers-reduced-motion: reduce) { .lightbox[open] { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .lightbox[open], .lightbox[open]::backdrop { animation: none; } }
 /* Összetartozó képek: egymásra rakott kártyák, jobb felül a darabszám */
 .stack-frame { position: relative; aspect-ratio: 1; isolation: isolate; }
 .gallery .stack-frame a { position: absolute; inset: 7px; background: var(--surface); box-shadow: var(--shadow); transition: transform .2s ease; }
