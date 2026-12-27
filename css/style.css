@@ -906,13 +906,11 @@ section[id] { scroll-margin-top: 90px; }
 .card:hover .card-icon.card-icon--tacho svg { animation: none; }
 .tacho-needle { transform-origin: 12px 13px; transition: transform .5s ease; }
 .card:hover .tacho-needle { transform: rotate(-90deg); }
-.card:hover .shift-knob { animation: gear-shift .7s ease forwards; }
-@keyframes gear-shift {
-  0% { transform: translate(0, 0); }
-  35% { transform: translate(0, 7px); }
-  65% { transform: translate(7px, 7px); }
-  100% { transform: translate(7px, 14px); }
+/* A gomb útja: le, jobbra, le. Átmenettel, hogy a hover elengedésekor visszafelé is végigmenjen. */
+.shift-knob {
+  transition: transform .7s linear(0, .5 35%, .5 65%, 1), translate .21s ease-in-out .245s;
 }
+.card:hover .shift-knob { transform: translateY(14px); translate: 7px 0; }
 
 /* ---------- Fotók: nyitókép, galéria, nagyítás ---------- */
 figure { margin: 0; }
