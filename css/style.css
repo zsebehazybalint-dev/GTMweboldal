@@ -931,3 +931,16 @@ figure { margin: 0; }
 .lightbox p { margin: 10px 0; text-align: center; }
 .lightbox-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .gallery-group { margin-bottom: 28px; }
+
+/* Fényképező a Galéria menüpont jobb felső sarkában, időnként felvillan */
+.nav-gallery { position: relative; display: inline-block; padding-right: 8px; }
+.nav-camera { position: absolute; top: -9px; right: -10px; width: 15px; height: 15px; overflow: visible; color: var(--accent); }
+.nav-flash { fill: var(--accent); opacity: 0; transform-origin: 19px 6px; animation: nav-flash 5s ease-out infinite; }
+@keyframes nav-flash {
+  0%, 82%, 100% { opacity: 0; transform: scale(.3); }
+  85% { opacity: 1; transform: scale(1.5); }
+  88% { opacity: .15; transform: scale(.8); }
+  91% { opacity: 1; transform: scale(1.3); }
+  96% { opacity: 0; transform: scale(.5); }
+}
+@media (prefers-reduced-motion: reduce) { .nav-flash { animation: none; } }
