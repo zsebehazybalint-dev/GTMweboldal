@@ -10,7 +10,7 @@ The site covers a repair shop's core services — general car and light-van serv
 
 Plain HTML, CSS, and vanilla JavaScript — no framework, no build step, no `package.json`. Fonts (Barlow, Barlow Condensed) are self-hosted as woff2 files rather than pulled from a CDN. The contact form posts to Formspree. Dark/light theme switching uses CSS custom properties, with a small inline script in each page's `<head>` to avoid a flash of the wrong theme on load.
 
-Deployment is configured for Cloudflare Workers (static assets), via `wrangler.toml`. The site is not publicly launched: `robots.txt` disallows all crawling and every page carries a `noindex` meta tag. It is currently visible to a small group (the client) behind Cloudflare Access, not at a public URL.
+Deployment is configured for Cloudflare Workers (static assets), via `wrangler.toml`. The site is publicly launched at https://gtmautoszerviz.hu and open to search engines.
 
 ## Running it locally
 
@@ -36,7 +36,7 @@ Then open the printed local address in a browser.
 - `RESEND_API_KEY` – optional; without it no e-mail is sent. The sending domain must be verified in Resend.
 - `MAIL_FROM`, `MAIL_TO` – optional overrides (defaults: `idopont@gtmautoszerviz.hu`, `info@gtmautoszerviz.hu`).
 
-For local testing put them in `.dev.vars` and run `npx wrangler dev`. While the site is behind Cloudflare Access, the cancellation links only open for allowed users.
+For local testing put them in `.dev.vars` and run `npx wrangler dev`.
 
 ## Scope
 
