@@ -15,8 +15,10 @@ automatikusan átirányítsa a kiterjesztés nélküli és a kiterjesztéses URL
 
 A `html_handling = "none"` miatt a gyökér (`/`) magától nem oldódik fel az
 `index.html`-re, ezért a `worker.js` belső átírással (átirányítás nélkül) szolgálja ki.
-Ennek feltétele a `wrangler.toml`-ban a `run_worker_first = ["/", "/api/*"]`
+Ennek feltétele a `wrangler.toml`-ban a `run_worker_first = ["/", "/index.html", "/api/*"]`
 (az `/api/*` az időpontfoglalás végpontjai, lásd `booking.js`).
+
+A főoldalra mindig `/` a link, nem `index.html`; az `/index.html` 301-gyel a `/` címre irányít.
 
 ## Token-alapú színrendszer
 
